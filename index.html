@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Service - Your Resume Deserves A Yes</title>
+    <style>
+        /* ===========================
+           RESET & BASE STYLES
+           =========================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* ===========================
+           HEADER & NAVIGATION
+           =========================== */
+        .header {
+            background: #fff;
+            padding: 20px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .container {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        .nav-wrapper {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.2;
+        }
+
+        .logo-text-main {
+            font-weight: 700;
+            font-size: 16px;
+            color: #1a1a1a;
+        }
+
+        .logo-text-sub {
+            font-size: 11px;
+            color: #666;
+        }
+
+        /* Desktop Navigation */
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 32px;
+            align-items: center;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: #333;
+            font-size: 15px;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-menu a:hover {
+            color: #ef4444;
+        }
+
+        .btn-quote {
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+            color: white;
+            padding: 12px 28px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            box-shadow: 0 4px 15px rgba(239, 68, 68, 0.3);
+        }
+
+        .btn-quote:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(239, 68, 68, 0.4);
+        }
+
+        /* Mobile Menu Toggle */
+        .mobile-menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 8px;
+        }
+
+        .mobile-menu-toggle span {
+            width: 25px;
+            height: 3px;
+            background: #333;
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+
+        /* Mobile Navigation */
+        .mobile-nav {
+            display: none;
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 280px;
+            height: 100vh;
+            background: white;
+            box-shadow: -2px 0 10px rgba(0,0,0,0.1);
+            transition: right 0.3s ease;
+            z-index: 2000;
+            padding: 20px;
+        }
+
+        .mobile-nav.active {
+            right: 0;
+        }
+
+        .mobile-nav-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .close-menu {
+            font-size: 28px;
+            cursor: pointer;
+            color: #333;
+            background: none;
+            border: none;
+        }
+
+        .mobile-nav-menu {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+        }
+
+        .mobile-nav-menu li {
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .mobile-nav-menu a {
+            text-decoration: none;
+            color: #333;
+            font-size: 16px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 18px 0;
+            transition: color 0.3s ease;
+        }
+
+        .mobile-nav-menu a:hover {
+            color: #ef4444;
+        }
+
+        .mobile-nav-menu .icon {
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .mobile-contact-btn {
+            margin-top: 20px;
+        }
+
+        /* Overlay for mobile menu */
+        .overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1500;
+        }
+
+        .overlay.active {
+            display: block;
+        }
+
+        /* ===========================
+           HERO SECTION
+           =========================== */
+        .hero {
+            background: linear-gradient(135deg, #fce7e7 0%, #ffd4d4 100%);
+            padding: 80px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 60px;
+        }
+
+        .hero-text h1 {
+            font-size: 48px;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 24px;
+            color: #1a1a1a;
+        }
+
+        .hero-text h1 .highlight {
+            color: #ef4444;
+        }
+
+        .hero-text p {
+            font-size: 15px;
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 32px;
+            max-width: 520px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+            color: white;
+            padding: 14px 32px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            box-shadow: 0 4px 15px rgba(239, 68, 68, 0.3);
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(239, 68, 68, 0.4);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #ef4444;
+            padding: 14px 32px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            border: 2px solid #ef4444;
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+
+        .btn-secondary:hover {
+            background: #ef4444;
+            color: white;
+        }
+
+        /* Hero Image Section */
+        .hero-image {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero-image-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+        }
+
+        .main-image {
+            width: 100%;
+            height: auto;
+            position: relative;
+            z-index: 2;
+            border-radius: 20px;
+            object-fit: cover;
+        }
+
+        .rating-badge {
+            position: absolute;
+            top: 20px;
+            left: -20px;
+            background: white;
+            padding: 16px 24px;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            z-index: 3;
+        }
+
+        .rating-badge .rating-number {
+            font-size: 36px;
+            font-weight: 700;
+            color: #22c55e;
+            line-height: 1;
+        }
+
+        .rating-badge .stars {
+            color: #fbbf24;
+            font-size: 14px;
+            margin: 4px 0;
+        }
+
+        .rating-badge .rating-text {
+            font-size: 13px;
+            color: #666;
+            font-weight: 500;
+        }
+
+        .resume-count {
+            position: absolute;
+            bottom: 40px;
+            right: -20px;
+            background: white;
+            padding: 16px 24px;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            z-index: 3;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .resume-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+        }
+
+        .resume-count-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .resume-count-number {
+            font-size: 24px;
+            font-weight: 700;
+            color: #1a1a1a;
+            line-height: 1;
+        }
+
+        .resume-count-label {
+            font-size: 12px;
+            color: #666;
+        }
+
+        /* ===========================
+           FEATURES SECTION
+           =========================== */
+        .features {
+            padding: 80px 0;
+            background: #fff;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-label {
+            display: inline-block;
+            background: #fef2f2;
+            color: #ef4444;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .section-title {
+            font-size: 36px;
+            font-weight: 700;
+            line-height: 1.3;
+            color: #1a1a1a;
+            margin-bottom: 12px;
+        }
+
+        .section-title .highlight {
+            color: #ef4444;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+
+        .feature-card {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .feature-icon {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 24px;
+            background: #fef2f2;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .feature-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            padding: 10px;
+        }
+
+        .feature-card h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 12px;
+            line-height: 1.4;
+        }
+
+        .feature-card p {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.7;
+        }
+
+        /* ===========================
+           RESPONSIVE DESIGN
+           =========================== */
+        @media (max-width: 1024px) {
+            .container {
+                padding: 0 30px;
+            }
+
+            .hero-text h1 {
+                font-size: 40px;
+            }
+
+            .features-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 30px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            /* Show mobile menu toggle */
+            .mobile-menu-toggle {
+                display: flex;
+            }
+
+            /* Hide desktop navigation */
+            .nav-menu {
+                display: none;
+            }
+
+            /* Show mobile navigation */
+            .mobile-nav {
+                display: block;
+            }
+
+            .container {
+                padding: 0 20px;
+            }
+
+            /* Hero Section */
+            .hero {
+                padding: 60px 0;
+            }
+
+            .hero-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .hero-text h1 {
+                font-size: 32px;
+            }
+
+            .hero-text p {
+                font-size: 14px;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .btn-primary,
+            .btn-secondary {
+                text-align: center;
+                width: 100%;
+            }
+
+            .rating-badge {
+                position: static;
+                margin: 0 auto 20px;
+                width: fit-content;
+            }
+
+            .resume-count {
+                position: static;
+                margin: 20px auto 0;
+                width: fit-content;
+            }
+
+            /* Features Section */
+            .features {
+                padding: 60px 0;
+            }
+
+            .section-header {
+                margin-bottom: 40px;
+            }
+
+            .section-title {
+                font-size: 28px;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-text h1 {
+                font-size: 28px;
+            }
+
+            .section-title {
+                font-size: 24px;
+            }
+
+            .btn-primary,
+            .btn-secondary {
+                padding: 12px 24px;
+                font-size: 13px;
+            }
+        }
+
+        /* ===========================
+           UTILITY CLASSES
+           =========================== */
+        .text-center {
+            text-align: center;
+        }
+
+        .mt-4 {
+            margin-top: 1rem;
+        }
+
+        .mb-4 {
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header class="header">
+        <div class="container">
+            <nav class="nav-wrapper">
+                <!-- Logo -->
+                <div class="logo">
+                    <div class="logo-icon">C</div>
+                    <div class="logo-text">
+                        <span class="logo-text-main">COMPANY</span>
+                        <span class="logo-text-sub">Tagline goes here</span>
+                    </div>
+                </div>
+
+                <!-- Desktop Navigation -->
+                <ul class="nav-menu">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#services">Our Services</a></li>
+                    <li><a href="#pricing">Pricing</a></li>
+                    <li><a href="#faq">FAQ</a></li>
+                    <li><a href="#contact" class="btn-quote">Get A Quote</a></li>
+                </ul>
+
+                <!-- Mobile Menu Toggle -->
+                <div class="mobile-menu-toggle" onclick="toggleMobileMenu()">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation -->
+    <div class="overlay" onclick="toggleMobileMenu()"></div>
+    <div class="mobile-nav">
+        <div class="mobile-nav-header">
+            <div class="logo">
+                <div class="logo-icon">C</div>
+                <div class="logo-text">
+                    <span class="logo-text-main">COMPANY</span>
+                    <span class="logo-text-sub">Tagline goes here</span>
+                </div>
+            </div>
+            <button class="close-menu" onclick="toggleMobileMenu()">&times;</button>
+        </div>
+        <ul class="mobile-nav-menu">
+            <li>
+                <a href="#home">
+                    <span class="icon">🏠</span>
+                    Home
+                </a>
+            </li>
+            <li>
+                <a href="#about">
+                    <span class="icon">ℹ️</span>
+                    About Us
+                </a>
+            </li>
+            <li>
+                <a href="#services">
+                    <span class="icon">⚙️</span>
+                    Our Services
+                </a>
+            </li>
+            <li>
+                <a href="#pricing">
+                    <span class="icon">💰</span>
+                    Pricing
+                </a>
+            </li>
+            <li>
+                <a href="#faq">
+                    <span class="icon">❓</span>
+                    FAQ
+                </a>
+            </li>
+        </ul>
+        <div class="mobile-contact-btn">
+            <a href="#contact" class="btn-primary" style="display: block; text-align: center;">CONTACT US</a>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <!-- Hero Text -->
+                <div class="hero-text">
+                    <h1>
+                        Your Resume<br>
+                        <span class="highlight">Deserves A Yes</span> Let's<br>
+                        Make It Happen
+                    </h1>
+                    <p>
+                        If Your Resume Isn't Getting Responses, It's Time For An Upgrade. 
+                        Get An ATS-Optimized Resume Crafted By HR Experts To Help You 
+                        Land More Interviews. Our Resumes Are Designed To Get Your Foot 
+                        In The Door And Place Your Name At The Top Of The Shortlist.
+                    </p>
+                    <div class="hero-buttons">
+                        <a href="#packages" class="btn-secondary">RESUME PACKAGES</a>
+                        <a href="#contact" class="btn-primary">CONTACT US</a>
+                    </div>
+                </div>
+
+                <!-- Hero Image -->
+                <div class="hero-image">
+                    <div class="hero-image-wrapper">
+                        <!-- Rating Badge -->
+                        <div class="rating-badge">
+                            <div class="rating-number">4.9</div>
+                            <div class="stars">★★★★★</div>
+                            <div class="rating-text">Instructor Rating</div>
+                        </div>
+
+                        <!-- Main Image - Using hero-image.png from image folder -->
+                        <img src="images/hero-image.png" alt="Professional Woman" class="main-image">
+
+                        <!-- Resume Count Badge -->
+                        <div class="resume-count">
+                            <div class="resume-icon">📄</div>
+                            <div class="resume-count-text">
+                                <div class="resume-count-number">260+</div>
+                                <div class="resume-count-label">Online Resume<br>Created</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="services">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">What You Get</span>
+                <h2 class="section-title">
+                    You're Not Just <span class="highlight">Another Applicant</span> And Your<br>
+                    Resume Shouldn't Look Like One
+                </h2>
+            </div>
+
+            <div class="features-grid">
+                <!-- Feature 1 - Resume Format -->
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <img src="images/card1.png" alt="Resume Format Icon">
+                    </div>
+                    <h3>A Resume Format That<br>Gets You Interviews</h3>
+                    <p>Get a professionally written, keyword-optimized resume that lands in recruiter inboxes.</p>
+                </div>
+
+                <!-- Feature 2 - Cover Letter -->
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <img src="images/card3.png" alt="Cover Letter Icon">
+                    </div>
+                    <h3>A Cover Letter Style That<br>Stands Out Strong</h3>
+                    <p>Stand out with a cover letter that speaks directly to the role and reflects your strengths.</p>
+                </div>
+
+                <!-- Feature 3 - LinkedIn Profile -->
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <img src="images/card4.png" alt="LinkedIn Profile Icon">
+                    </div>
+                    <h3>A LinkedIn Profile That<br>Works For You</h3>
+                    <p>Attract the right eyes, start conversations, and show up in recruiter searches.</p>
+                </div>
+
+                <!-- Feature 4 - Interview Strategy -->
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <img src="images/card1.png" alt="Interview Strategy Icon">
+                    </div>
+                    <h3>An Interview Strategy That<br>Builds Confidence</h3>
+                    <p>Interview preparation with real HR professionals so you speak clearly and confidently.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Mobile menu toggle functionality
+        function toggleMobileMenu() {
+            const mobileNav = document.querySelector('.mobile-nav');
+            const overlay = document.querySelector('.overlay');
+            
+            mobileNav.classList.toggle('active');
+            overlay.classList.toggle('active');
+            
+            // Prevent body scroll when menu is open
+            if (mobileNav.classList.contains('active')) {
+                document.body.style.overflow = 'hidden';
+            } else {
+                document.body.style.overflow = '';
+            }
+        }
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.mobile-nav-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                toggleMobileMenu();
+            });
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
